@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>High Low Hit List</title>
+<style>
+  body {
+    background-color: #000;
+    color: #ccc;
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    padding: 20px;
+  }
+  .container {
+    display: flex;
+    gap: 40px;
+  }
+  table {
+    border-collapse: collapse;
+    background-color: #111;
+    box-shadow: 0 0 8px #333;
+    width: 320px;
+  }
+  th {
+    background-color: #000;
+    color: cyan;
+    padding: 8px;
+    font-size: 16px;
+    text-align: left;
+  }
+  td {
+    padding: 6px 8px;
+    font-size: 14px;
+  }
+  .green { color: #00ff00; }
+  .red { color: #ff3333; }
+  .yellow { color: #ffff66; }
+  .cyan { color: #00ffff; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <table id="lowTable">
+      <thead>
+        <tr><th colspan="4">High Low Hit List (Lows)</th></tr>
+        <tr><th>Symbol</th><th>Change</th><th>Last</th><th>Time</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <table id="highTable">
+      <thead>
+        <tr><th colspan="4">High Low Hit List (Highs)</th></tr>
+        <tr><th>Symbol</th><th>Change</th><th>Last</th><th>Time</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+<script>
+const symbols = ["HOV","GLUU","HTM","GTN","NBG","HCBK","AF","HERO","OMEX","DEER",
+                 "JOE","HRB","HIG","SWY","CELG","NYT","WEN","PTY","HUM","GMA"];
+
+function randomStock(isPositive = false) {
+  const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+  const change = (Math.random() * (isPositive ? 1 : -1)).toFixed(2);
+  const last = (Math.random() * 50 + 1).toFixed(2);
+  const time = new Date().toLocaleTimeString('en-GB', { hour12: false });
+  return { symbol, change, last, time };
+}
+
+function updateTable(tableId, isPositive) {
+  const tbody = document.querySelector(`#${tableId} tbody`);
+  tbody.innerHTML = "";
+  for (let i = 0; i < 10; i++) {
+    const stock = randomStock(isPositive);
+    const color = stock.change > 0 ? 'green' : 'red';
+    const row = `
+      <tr>
+        <td class="yellow">${stock.symbol}</td>
+        <td class="${color}">${stock.change > 0 ? '+' : ''}${stock.change}</td>
+        <td class="cyan">${stock.last}</td>
+        <td class="cyan">${stock.time}</td>
+      </tr>`;
+    tbody.innerHTML += row;
+  }
+}
+
+// Initial load
+updateTable('lowTable', false);
+updateTable('highTable', true);
+
+// Auto-refresh every 2 seconds
+setInterval(() => {
+  updateTable('lowTable', false);
+  updateTable('highTable', true);
+}, 2000);
+</script>
+</body>
+</html>
